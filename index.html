@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>A Letter for You</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #4b3b2a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: 'Playfair Display', serif;
+    }
+    .notebook {
+      width: 440px;
+      height: 650px;
+      background: #fdf3e7;
+      border-radius: 16px;
+      box-shadow: 0px 15px 35px rgba(0,0,0,0.5);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 3px solid #cbb48a;
+      background-image: 
+        linear-gradient(90deg, rgba(200,160,120,0.2) 1px, transparent 1px),
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 29px, rgba(0,0,0,0.1) 30px);
+      background-size: 25px 100%, 100% 30px;
+    }
+    .spiral {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 12px 0;
+      background: #e0c9a6;
+      border-bottom: 3px solid #b09a79;
+      position: relative;
+    }
+    .rings {
+      display: flex;
+      justify-content: center;
+    }
+    .ring {
+      width: 22px;
+      height: 22px;
+      border: 3px solid #333;
+      border-radius: 50%;
+      margin: 0 8px;
+      background: #555;
+    }
+    .music-btn {
+      margin-top: 8px;
+      padding: 6px 14px;
+      background: #b08968;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+      font-family: 'Playfair Display', serif;
+      transition: 0.3s;
+    }
+    .music-btn:hover {
+      background: #8c6a4f;
+    }
+    .content {
+      flex: 1;
+      padding: 25px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      line-height: 32px;
+      font-size: 18px;
+      text-align: center;
+      color: #3a2c20;
+      font-family: 'Dancing Script', cursive;
+    }
+    .decor-top {
+      position: absolute;
+      top: 10px;
+      left: 15px;
+      font-size: 28px;
+      opacity: 0.6;
+    }
+    .decor-bottom {
+      position: absolute;
+      bottom: 10px;
+      right: 15px;
+      font-size: 28px;
+      opacity: 0.6;
+    }
+    #typing { text-align: center; }
+  </style>
+</head>
+<body>
+
+  <!-- Vintage Notebook -->
+  <div class="notebook">
+    <div class="spiral">
+      <div class="rings">
+        <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+        <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+      </div>
+      <button class="music-btn" onclick="playMusic()">🎶 Play Balisong</button>
+    </div>
+    <div class="decor-top">✿</div>
+    <div class="content">
+      <div id="typing"></div>
+    </div>
+    <div class="decor-bottom">♡</div>
+  </div>
+
+  <!-- Hidden audio -->
+  <audio id="song" loop>
+    <source src="balisong.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Letter content
+    const message = `Today, September 05, 2025… eto na yung pinakahinihintay mo it's a YES. Officially. ♡
+
+So hii babyy, simula nung nakilala kita nung April 10 tapos niligawan mo ako agad April 17 Hahaha  ( bilis mo no? pero ang seryoso mo talaga haha), hanggang ngayon hindi ko pa rin ma-explain how much you’ve made me feel so loved, valued, and appreciated sobrang patient mo, consistent at never ka nagkulang kahit isang beses, ang dami mong ginawa just to prove na sincere ka and nakita ko at naramdaman ko lahat yun.
+
+Alam mo lahat ng qualities na hinahanap ko sa isang guy na sa’yo na, you’re literally a walking green flag the way you love, the way you care, the way you protect me, the way you look at me like I’m the only girl in the world nakakakilig syempre, ang sarap sa feeling na may lalaking gaya mo na hindi lang marunong magmahal pero marunong din magpahalaga at mag-alaga hehe
+
+I want you to know na i love everything about you, your eyes, your smile na nakakahawa, your voice na sobrang comforting, your mind, your heart that’s so pure, pati lahat ng little things about you na mas lalo kong minamahal araw-araw. walang parte sa’yo na hindi ko gusto babyy
+
+And this “YES” is not just about saying na sinagot na kita it’s deeper than that, t’s a “YES” to choosing you every single day, a “YES” to loving you kahit anong mangyari, a “YES” to walking with you through all the seasons of our life, it’s a promise na hindi lang ako basta nandito kundi nandito ako to love you fully, completely, wholeheartedly.
+
+Thank you for waiting patiently, thank you for loving me endlessly, thank you for being the man i’ve always prayed forthe kind of man na sobra kong pinapangarap and ngayon i can finally say na ikaw na talaga, ikaw at ikaw lang.
+
+I loveeee youuuu sooo muuuch myy babyy more than words will ever be able to explain, witth all my heart, my soul, and everything i am, from now on, officially, I’m yours and kahit malayo pa tayo sa isa’t isa, i know distance won’t matter, kasi ikaw ang pipiliin at mamahalin ko palagi, i can’t wait for all the memories, adventures, and milestones we’ll share together.
+
+Always, only you, my babyy Jhiroo ♡♡`;
+
+    let i = 0, speed = 70; // mas mabagal typing speed
+    function typeWriter() {
+      if (i < message.length) {
+        document.getElementById("typing").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter, speed);
+      }
+    }
+    window.onload = typeWriter;
+
+    // Music
+    function playMusic() {
+      document.getElementById("song").play();
+    }
+  </script>
+</body>
+</html>
